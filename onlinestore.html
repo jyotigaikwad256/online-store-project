@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookStream | Online Store</title>
+    <link rel="stylesheet" href="store.css">
+</head>
+<body>
+    <nav>
+        <h1>BookStream</h1>
+        <div class="cart-status">Cart: <span id="cart-count">0</span> items</div>
+    </nav>
+
+    <div class="container">
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search by book title...">
+        </div>
+
+        <div id="book-list" class="book-grid">
+            <!-- Books will be injected here by JS -->
+        </div>
+    </div>
+
+    <script>
+      const books = [
+    { id: 1, title: "Java Programming", price: 599, img: "/image/java.webp", category: "Tech" },
+    { id: 2, title: "HTML & CSS Basics", price: 399, img: "/image/htmlcss.webp", category: "Tech" },
+    { id: 3, title: "JavaScript Mastery", price: 499, img: "/image/javascript.webp", category: "Tech" },
+    { id: 4, title: "Data Structures", price: 699, img: "/image/data.webp", category: "Education" },
+];
+
+let cartCount = 0;
+const bookList = document.getElementById('book-list');
+const cartDisplay = document.getElementById('cart-count');
+const searchInput = document.getElementById('searchInput');
+
+// Function to display books
+function displayBooks(items) {
+    bookList.innerHTML = "";
+    items.forEach(book => {
+        const card = document.createElement('div');
+        card.className = 'book-card';
+        card.innerHTML = `
+            <img src="${book.img}" alt="${book.title}">
+            <h3>${book.title}</h3>
+            <p>₹${book.price}</p>
+            <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+        `;
+        bookList.appendChild(card);
+    });
+}
+
+// Function to update cart
+function addToCart() {
+    cartCount++;
+    cartDisplay.innerText = cartCount;
+}
+
+// Search Filter Logic
+searchInput.addEventListener('input', (e) => {
+    const term = e.target.value.toLowerCase();
+    const filteredBooks = books.filter(book => book.title.toLowerCase().includes(term));
+    displayBooks(filteredBooks);
+});
+
+// Initial Load
+displayBooks(books);
+
+
+    </script>
+</body>
+</html>
